@@ -1,13 +1,31 @@
-import { LayoutDashboard, Radio, Cpu, Network, ShieldCheck, FileClock, X, Terminal } from 'lucide-react';
+import { 
+  LayoutDashboard, 
+  Radio, 
+  AudioWaveform, 
+  Focus, 
+  ShieldAlert, 
+  Bot, 
+  FileClock, 
+  Sliders, 
+  Server, 
+  X, 
+  Terminal, 
+  Network 
+} from 'lucide-react';
 import { useDashboardUi } from '../../contexts/DashboardUiContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// Enterprise SOC Pipeline Navigation Configuration Array Map
 const navigationItems = [
   { name: 'Overview', icon: LayoutDashboard },
   { name: 'Live SOC Streams', icon: Radio },
-  { name: 'AI Models Stacks', icon: Cpu },
+  { name: 'Voice Forensics Engine', icon: AudioWaveform },
+  { name: 'Currency Verification', icon: Focus },
+  { name: 'Fraud Triage Cell', icon: ShieldAlert },
+  { name: 'AI Investigation Desk', icon: Bot },
   { name: 'Incident Records', icon: FileClock },
-  { name: 'Security Center', icon: ShieldCheck }
+  { name: 'Profile Configuration', icon: Sliders },
+  { name: 'Infrastructure Command', icon: Server }
 ];
 
 export default function LeftSidebar() {
@@ -36,6 +54,7 @@ export default function LeftSidebar() {
           <button 
             onClick={() => setIsSidebarOpen(false)}
             className="p-1 text-gray-500 hover:text-white lg:hidden transition-colors"
+            aria-label="Close Sidebar"
           >
             <X className="w-5 h-5" />
           </button>
