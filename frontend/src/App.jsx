@@ -5,7 +5,6 @@ import Hero from './sections/Hero';
 import FeaturesSection from './sections/FeaturesSection';
 import TechnologySection from './sections/TechnologySection';
 import DashboardLayout from './layouts/DashboardLayout';
-import DashboardSection from './sections/DashboardSection';
 import Login from './sections/Login';
 // import Footer from './sections/Footer';
 
@@ -21,7 +20,6 @@ function AppContent() {
   if (currentRoute === 'dashboard') {
     return (
       <DashboardLayout>
-        <DashboardSection />
       </DashboardLayout>
     );
   }

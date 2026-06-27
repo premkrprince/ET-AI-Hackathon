@@ -3,8 +3,45 @@ import { DashboardUiProvider, useDashboardUi } from '../contexts/DashboardUiCont
 import LeftSidebar from '../components/dashboard/LeftSidebar';
 import TopNavbar from '../components/dashboard/TopNavbar';
 
-function DashboardLayoutContent({ children }) {
+// Core Application Module Imports
+import DashboardSection from '../sections/DashboardSection';
+import LiveAnalytics from '../components/dashboard/LiveAnalytics';
+import ScamCallModule from '../components/dashboard/ScamCallModule';
+import CurrencyModule from '../components/dashboard/CurrencyModule';
+import FraudModule from '../components/dashboard/FraudModule';
+import RagModule from '../components/dashboard/RagModule';
+import ReportsModule from '../components/dashboard/ReportsModule';
+import ProfileSettingsModule from '../components/dashboard/ProfileSettingsModule';
+import AdminModule from '../components/dashboard/AdminModule';
+
+function DashboardLayoutContent() {
   const { activeTab } = useDashboardUi();
+
+  // Unified Memory Component Router Engine
+  const renderActiveModule = () => {
+    switch (activeTab) {
+      case 'Overview':
+        return <DashboardSection />;
+      case 'Live SOC Streams':
+        return <LiveAnalytics />;
+      case 'Voice Forensics Engine':
+        return <ScamCallModule />;
+      case 'Currency Verification':
+        return <CurrencyModule />;
+      case 'Fraud Triage Cell':
+        return <FraudModule />;
+      case 'AI Investigation Desk':
+        return <RagModule />;
+      case 'Incident Records':
+        return <ReportsModule />;
+      case 'Profile Configuration':
+        return <ProfileSettingsModule />;
+      case 'Infrastructure Command':
+        return <AdminModule />;
+      default:
+        return <DashboardSection />;
+    }
+  };
 
   return (
     <div className="w-full min-h-screen flex bg-[#050816] text-white overflow-hidden relative">
@@ -26,10 +63,10 @@ function DashboardLayoutContent({ children }) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
               className="w-full h-full"
             >
-              {children}
+              {renderActiveModule()}
             </motion.div>
           </AnimatePresence>
         </main>
@@ -42,7 +79,7 @@ function DashboardLayoutContent({ children }) {
 export default function DashboardLayout({ children }) {
   return (
     <DashboardUiProvider>
-      <DashboardLayoutContent>{children}</DashboardLayoutContent>
+      <DashboardLayoutContent />
     </DashboardUiProvider>
   );
 }
